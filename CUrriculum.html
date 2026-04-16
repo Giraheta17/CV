@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV | Portafolio Tecnológico</title>
+  <style>
+    :root {
+      --bg: #0b0f16;
+      --surface: rgba(20, 33, 61, 0.82);
+      --surface-2: rgba(255, 255, 255, 0.06);
+      --card: rgba(229, 229, 229, 0.08);
+      --text: #f7f7f7;
+      --muted: #cfcfcf;
+      --line: rgba(255, 255, 255, 0.12);
+      --accent: #fca311;
+      --accent-2: #ffd089;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(252, 163, 17, 0.18), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(20, 33, 61, 0.7), transparent 30%),
+        linear-gradient(135deg, #000000 0%, #101827 45%, #14213d 100%);
+      background-attachment: fixed;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(252,163,17,0.06), rgba(255,255,255,0.02), rgba(20,33,61,0.08));
+      background-size: 200% 200%;
+      animation: gradientMove 12s ease infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(0, 0, 0, 0.45);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .menu {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.25s ease;
+    }
+
+    .menu a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-items: center;
+      padding: 48px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.25);
+    }
+
+    .dot.red { background: #ff8d8d; }
+    .dot.yellow { background: #ffd166; }
+    .dot.blue { background: #a0c4ff; }
+
+    .hero-card {
+      padding: 32px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(252, 163, 17, 0.14);
+      color: var(--accent-2);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1.05;
+      margin: 0 0 14px;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 60ch;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0 28px;
+    }
+
+    .chip {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #141414;
+      box-shadow: 0 12px 24px rgba(252,163,17,0.22);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .portrait-panel {
+      padding: 26px;
+      display: grid;
+      place-items: center;
+      min-height: 100%;
+    }
+
+    .portrait-wrap {
+      width: min(360px, 100%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      padding: 14px;
+      background: linear-gradient(145deg, rgba(252,163,17,0.85), rgba(255,255,255,0.16));
+      box-shadow: 0 0 0 10px rgba(255,255,255,0.04), 0 20px 50px rgba(0,0,0,0.28);
+    }
+
+    .portrait {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.22)),
+        url('img/cara.jpeg') center/cover;
+      border: 3px solid rgba(255,255,255,0.1);
+    }
+
+    .portrait-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 18px;
+      max-width: 28ch;
+    }
+
+    section {
+      padding: 28px 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 58ch;
+      font-size: 0.98rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .item {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .item h3, .project h3, .exp h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .skill-box {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .skill-box h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+
+    .skill {
+      margin-bottom: 12px;
+    }
+
+    .skill:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 9px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #ffe3af);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-4px);
+      border-color: rgba(252,163,17,0.45);
+    }
+
+    .project-thumb {
+      height: 170px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.92);
+      background:
+        linear-gradient(135deg, rgba(20,33,61,0.95), rgba(252,163,17,0.75)),
+        radial-gradient(circle at top left, rgba(255,255,255,0.08), transparent 32%);
+    }
+
+    .project-body {
+      padding: 20px;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+
+    .tag {
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 0.83rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      color: var(--muted);
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 10px;
+      font-weight: 800;
+      background: rgba(252,163,17,0.16);
+      color: var(--accent-2);
+      margin-bottom: 12px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .exp {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .exp small {
+      color: var(--accent-2);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .footer {
+      padding: 28px 0 56px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .grid-2,
+      .projects,
+      .how-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .menu {
+        gap: 12px;
+      }
+
+      .hero-card,
+      .card,
+      .project-body,
+      .step,
+      .portrait-panel {
+        padding: 20px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 26px;
+      }
+
+      .wrap {
+        width: min(100% - 20px, var(--max));
+      }
+
+      .project-thumb {
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">CV<span>Tech</span></div>
+      <div class="menu">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#como-trabajo">Cómo trabajo</a>
+        <a href="#formacion">Formación</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero wrap">
+    <div class="hero-grid">
+      <div class="panel reveal">
+        <div class="window-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot blue"></span>
+        </div>
+        <div class="hero-card">
+          <div class="eyebrow">Perfil tecnológico</div>
+          <h1>Estudiante orientado al desarrollo de software, bases de datos y soluciones digitales con enfoque estructurado y aprendizaje rápido.</h1>
+          <p class="lead">
+            Me interesa aportar en proyectos tecnológicos que unan lógica, organización de información y experiencia de usuario. Cuento con conocimientos en C#, Python, SQL Server, Data Warehouse y desarrollo web, además de dominio funcional del inglés y formación complementaria en plataformas tecnológicas.
+          </p>
+          <div class="hero-meta">
+            <span class="chip">C# · dominio sólido</span>
+            <span class="chip">Python · base funcional</span>
+            <span class="chip">SQL Server · buen dominio</span>
+            <span class="chip">TOEFL 90</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+            <a class="btn btn-secondary" href="#formacion">Descargar CV / Editar datos</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <div class="window-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot blue"></span>
+        </div>
+        <div class="portrait-panel">
+          <div class="portrait-wrap">
+            <div><img src="img/cara.jpeg" alt="Foto de perfil" class="portrait" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="sobre-mi" class="reveal">
+      <div class="section-title">
+        <h2>Sobre mí</h2>
+       
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Perfil profesional</h3>
+          <p class="muted">
+            Estudiante con interés en el desarrollo de software y en la creación de soluciones tecnológicas con enfoque educativo. Poseo conocimientos en C#, Python, SQL Server y manejo de herramientas de desarrollo como Visual Studio Code, además de experiencia académica en bases de datos y herramientas de Data Warehouse. Cuento con certificaciones en Microsoft Word, Excel y PowerPoint, cursos complementarios en Platzi y dominio del idioma inglés acreditado mediante TOEFL con 90 puntos. Busco una oportunidad de pasantía donde pueda fortalecer mis habilidades técnicas, aportar compromiso y seguir aprendiendo en proyectos creativos e innovadores.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Datos para completar</h3>
+          <div class="list">
+            <div class="item"><strong>Nombre completo:</strong> Diego Gerardo Pérez Iraheta</div>
+            <div class="item"><strong>Correo:</strong> diegogerardo.perez17@gmail.com</div>
+            <div class="item"><strong>Teléfono:</strong> +503 7431-4835</div>
+            <div class="item"><strong>Ciudad:</strong> San Salvador, El Salvador</div>
+            <div class="item"><strong>GitHub / LinkedIn:</strong> https://github.com/Giraheta17</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="habilidades" class="reveal">
+      <div class="section-title">
+        <h2>Habilidades técnicas</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Backend y programación</h3>
+          <div class="skill">
+            <div class="skill-row"><span>C#</span><span>85%</span></div>
+            <div class="bar"><div class="fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-row"><span>Python</span><span>60%</span></div>
+            <div class="bar"><div class="fill" style="width:60%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-row"><span>PHP básico</span><span>45%</span></div>
+            <div class="bar"><div class="fill" style="width:45%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Bases de datos</h3>
+          <div class="skill">
+            <div class="skill-row"><span>SQL Server</span><span>82%</span></div>
+            <div class="bar"><div class="fill" style="width:82%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-row"><span>Modelado de datos</span><span>76%</span></div>
+            <div class="bar"><div class="fill" style="width:76%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-row"><span>Consultas y estructura relacional</span><span>78%</span></div>
+            <div class="bar"><div class="fill" style="width:78%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Análisis y modelado</h3>
+          <div class="skill">
+            <div class="skill-row"><span>Data Warehouse</span><span>75%</span></div>
+            <div class="bar"><div class="fill" style="width:75%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-row"><span>Organización de información</span><span>84%</span></div>
+            <div class="bar"><div class="fill" style="width:84%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-row"><span>Resolución lógica de problemas</span><span>80%</span></div>
+            <div class="bar"><div class="fill" style="width:80%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Herramientas</h3>
+          <div class="skill">
+            <div class="skill-row"><span>Visual Studio Code</span><span>85%</span></div>
+            <div class="bar"><div class="fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-row"><span>Microsoft Word / Excel / PowerPoint</span><span>88%</span></div>
+            <div class="bar"><div class="fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-row"><span>HTML / CSS / JS básico</span><span>65%</span></div>
+            <div class="bar"><div class="fill" style="width:65%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="reveal">
+      <div class="section-title">
+        <h2>Proyectos destacados</h2>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <div class="project-thumb">Flask · Factores</div>
+          <div class="project-body">
+            <h3>Aplicación web para generación de tablas de factores financieros</h3>
+            <p class="muted">Desarrollo de una herramienta web para calcular y visualizar factores financieros según tasa y número de periodos. Permitió automatizar tablas usadas en clase de economía con una interfaz clara y funcional.</p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">Cálculo financiero</span>
+              <span class="tag">Frontend básico</span>
+            </div>
+            <p><strong>Rol:</strong> desarrollo completo de la lógica y estructura web. <br><strong>Resultado:</strong> aplicación funcional para generar factores como F/P, P/F, A/F, A/P, F/A, P/A, A/G y P/G.</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-thumb">Python · Inventario</div>
+          <div class="project-body">
+            <h3>Sistema básico de gestión de inventario</h3>
+            <p class="muted">Programa en Python orientado a objetos para administrar productos, cantidades y operaciones de alta y baja dentro de un inventario simple.</p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">POO</span>
+              <span class="tag">Estructuras</span>
+              <span class="tag">Lógica</span>
+            </div>
+            <p><strong>Rol:</strong> diseño de clases, métodos y flujo del sistema. <br><strong>Resultado:</strong> solución académica funcional que demuestra organización de datos y pensamiento estructurado.</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-thumb">Web · Calendario</div>
+          <div class="project-body">
+            <h3>Calendario académico web interactivo</h3>
+            <p class="muted">Página web desarrollada para organizar semanas académicas, actividades y evaluaciones con una interfaz visual limpia y generación dinámica del contenido.</p>
+            <div class="project-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">UI</span>
+            </div>
+            <p><strong>Rol:</strong> maquetación, estilo visual y lógica dinámica. <br><strong>Resultado:</strong> interfaz clara, responsiva y útil para visualizar cronogramas académicos.</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-thumb">Datos · SQL</div>
+          <div class="project-body">
+            <h3>Experiencia académica en bases de datos y Data Warehouse</h3>
+            <p class="muted">Trabajo con herramientas de modelado y análisis de datos, consultas en SQL Server y organización de estructuras relacionales orientadas a necesidades académicas y de información.</p>
+            <div class="project-tags">
+              <span class="tag">SQL Server</span>
+              <span class="tag">Data Warehouse</span>
+              <span class="tag">Modelado</span>
+              <span class="tag">Datos</span>
+            </div>
+            <p><strong>Rol:</strong> desarrollo académico y técnico en almacenamiento, consulta y estructura de datos. <br><strong>Resultado:</strong> fortalecimiento de la base analítica y de organización de información para soluciones tecnológicas.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="como-trabajo" class="reveal">
+      <div class="section-title">
+        <h2>Cómo trabajo</h2>
+      </div>
+      <div class="how-grid">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Analizo primero</h3>
+          <p class="muted">Antes de programar, me enfoco en comprender el problema, las entradas, las salidas y la lógica que debe resolver la solución.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Modelo la información</h3>
+          <p class="muted">Me interesa trabajar con estructuras claras, especialmente cuando hay datos, relaciones o procesos que deben organizarse bien.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Construyo con orden</h3>
+          <p class="muted">Procuro mantener soluciones entendibles, con una lógica limpia y componentes bien separados para facilitar mantenimiento y aprendizaje.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>Pruebo y mejoro</h3>
+          <p class="muted">Verifico resultados, reviso errores y busco iterar para que cada proyecto sea más funcional, claro y útil visualmente.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="formacion" class="reveal">
+      <div class="section-title">
+        <h2>Formación, certificaciones e idiomas</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Formación académica</h3>
+          <div class="timeline">
+            <div class="exp">
+              <small>CARRERA</small>
+              <h3>Ingenieria en ciencias de la computación</h3>
+              <p class="muted">Universidad: Universidad Don Bosco.<br>Año / ciclo actual: Cursando tercer año de carrera, quinto ciclo.</p>
+            </div>
+            <div class="exp">
+              <small>CERTIFICACIONES</small>
+              <h3>Microsoft Office</h3>
+              <p class="muted">Certificaciones en Microsoft Word, Excel y PowerPoint, con dominio de herramientas de documentación, organización de información y presentaciones.</p>
+            </div>
+            <div class="exp">
+              <small>INGLÉS</small>
+              <h3>TOEFL · 90 puntos</h3>
+              <p class="muted">Demuestra dominio funcional del inglés, útil para documentación técnica, aprendizaje autónomo y trabajo con recursos internacionales.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Cursos complementarios</h3>
+          <div class="list">
+            <div class="item">
+              <strong>Platzi · Curso Básico de PHP: Instalación, Fundamentos y Operadores</strong>
+              <div class="muted">Base introductoria en sintaxis, estructura y lógica del lenguaje.</div>
+            </div>
+            <div class="item">
+              <strong>Platzi · Curso de Creación de Páginas Web con ChatGPT</strong>
+              <div class="muted">Enfoque en estructura web, apoyo de IA y creación de interfaces.</div>
+            </div>
+            <div class="item">
+              <strong>Platzi · Curso de Ecuaciones Diferenciales</strong>
+              <div class="muted">Fortalecimiento analítico y matemático aplicado a resolución de problemas.</div>
+            </div>
+            <div class="item">
+              <strong>Idiomas</strong>
+              <div class="muted">Español nativo · Inglés intermedio alto / avanzado.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="card">
+        <h2 style="margin-top:0;">Nota final</h2>
+        <p class="muted" style="margin-bottom:0;">
+          Este HTML está pensado como CV visual y también como base para portafolio personal. Solo necesitas reemplazar la foto, completar tus datos personales y, si quieres, agregar enlaces reales a GitHub, LinkedIn o proyectos publicados.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+  
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
